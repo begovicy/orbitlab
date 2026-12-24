@@ -9,8 +9,9 @@ import json
 import math
 from pathlib import Path
 import sys
+import time
 
-VERSION = "0.4.1"
+VERSION = "0.5.0"
 MIN_RADIUS = 1e-6
 MAX_ATTEMPTS = 200_000
 FIELDS = ("x", "y", "z", "vx", "vy", "vz", "jacobi", "period", "stability")
@@ -98,7 +99,7 @@ def symplectic_defect(phi):
     return max(abs(sum(phi[l][i]*prod[l][j] for l in range(6))-k[i][j])
                for i in range(6) for j in range(6))
 
-def propagate(mu,state,duration,*,rtol=1e-10,atol=1e-12,samples=256,variational=False):
+def propagate(mu,state,duration,*,rtol=1e-10,atol=1e-12,samples=256,variational=False,attempt_limit=MAX_ATTEMPTS,deadline=None):
     mu=mass_ratio(mu)
     if len(state)!=6:raise ValueError("Expected six state components")
     y=[finite(v) for v in state]
@@ -108,6 +109,8 @@ def propagate(mu,state,duration,*,rtol=1e-10,atol=1e-12,samples=256,variational=
         raise ValueError("Duration or tolerances outside supported range")
     if type(samples) is not int or not 1<=samples<=8192:
         raise ValueError("samples must be 1..8192")
+    if type(attempt_limit) is not int or not 1<=attempt_limit<=MAX_ATTEMPTS:
+        raise ValueError("Invalid integration budget")
     initial=y[:]
     if variational:y.extend(float(i==j) for i in range(6) for j in range(6))
     c0=jacobi(mu,y)
@@ -117,7 +120,9 @@ def propagate(mu,state,duration,*,rtol=1e-10,atol=1e-12,samples=256,variational=
     for i in range(1,samples+1):
         target=duration*i/samples
         while t<target:
-            if accepted+rejected>=MAX_ATTEMPTS:
+            if deadline is not None and time.monotonic()>=deadline:
+                raise ValueError("Integration time budget exhausted")
+            if accepted+rejected>=attempt_limit:
                 raise ValueError("Integration attempt budget exhausted")
             dt=min(h,target-t)
             if dt<=0 or t+dt==t:

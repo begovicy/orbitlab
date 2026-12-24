@@ -15,7 +15,7 @@ def main():
             with sync_playwright() as p:
                 chrome=Path("C:/Program Files/Google/Chrome/Application/chrome.exe")
                 browser=p.chromium.launch(executable_path=str(chrome) if chrome.exists() else None,headless=True)
-                page=browser.new_page(viewport={"width":1440,"height":1080})
+                page=browser.new_page(viewport={"width":1440,"height":1080},accept_downloads=True)
                 errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 base=f"http://127.0.0.1:{server.server_port}"
                 page.goto(base)
@@ -47,6 +47,27 @@ def main():
                 expect(page.locator("#cursor")).to_have_value("0")
                 page.locator("#cursor").fill("132")
                 page.screenshot(path=str(ROOT/"assets/spatial-saturn-titan.png"),full_page=True)
+                page.locator("#experiment summary").click()
+                page.fill("#init-duration","0.5")
+                page.select_option("#init-samples","128")
+                page.fill("#init-vy","-0.01")
+                page.click("#run-experiment")
+                expect(page.locator("#status")).to_contain_text("Computed 129 states",timeout=18000)
+                expect(page.locator("#scene-title")).to_have_text("Saturn-Titan / custom experiment")
+                expect(page.locator("#closure-label")).to_have_text("Final-to-initial displacement (LU)")
+                with page.expect_download() as dl:
+                    page.click("#download")
+                result=json.loads(Path(dl.value.path()).read_text(encoding="utf-8"))
+                assert result["mode"]=="custom" and result["parameters"]["duration"]==.5
+                assert result["parameters"]["state"][4]==-.01 and len(result["result"]["trajectory"])==129
+                page.locator("#cursor").fill("92")
+                page.screenshot(path=str(ROOT/"assets/spatial-experiment.png"),full_page=True)
+                page.fill("#init-duration","100")
+                page.click("#run-experiment")
+                expect(page.locator("#status")).to_contain_text("Use 0.001")
+                expect(page.locator("#scene-title")).to_have_text("Saturn-Titan / custom experiment")
+                page.click("#reset-experiment")
+                assert float(page.locator("#init-duration").input_value())>3
                 page.set_viewport_size({"width":390,"height":844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors,errors

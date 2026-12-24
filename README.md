@@ -29,7 +29,11 @@ python -m unittest -v
 
 Start `python webapp.py` and open http://127.0.0.1:8765/spatial. Switch between the Earth?Moon halo and Saturn?Titan butterfly catalog reports. Rotate the orthographic 3D projection by dragging, using arrow keys or camera sliders. Select XY, XZ or YZ views, adjust zoom, replay or scrub the 257 sampled states, inspect state components and Jacobi drift, and download the complete numerical report.
 
-[Saturn?Titan screenshot](assets/spatial-saturn-titan.png). The viewer replays the checked-in solver outputs; it does not recalculate trajectories when the camera or time controls change. Run the CLI or reproduction script to generate new computations. Primary markers are symbolic, not physical sizes. Neither module is certified for operational flight.
+[Saturn?Titan screenshot](assets/spatial-saturn-titan.png). The catalog selection replays the checked-in solver outputs. Open **Run a custom trajectory experiment** to edit all six initial-state components, duration, numerical tolerance and sampling intervals, then compute a fresh trajectory and state transition matrix locally. Download the result with the exact normalized inputs, parameter digest and catalog-source digest. Changing the camera or playback position does not rerun the integrator. Custom trajectories are not assumed periodic. Primary markers are symbolic, not physical sizes. Neither module is certified for operational flight.
+
+Custom runs are bounded to 10 normalized time units, 1,024 sample intervals, 12,000 integration attempts and a cooperative 12-second solver budget. One custom computation is admitted at a time. The local JSON endpoint validates request origin and inputs; it is not a production server.
+
+![Custom trajectory calculation](assets/spatial-experiment.png)
 
 The optional browser test `python tools/test_spatial_browser.py` requires Playwright and Chromium and captures both running views.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Custom spatial experiments with editable six-state initial conditions, duration and tolerance.
+- Bounded local computation with variational propagation and provenance in report exports.
+- Seven additional regression tests and browser coverage of computation, invalid inputs and report download.
+
+
 ## 0.4.1
 
 - Interactive spatial catalog replay with rotatable orthographic views, camera controls, time scrubbing and sampled Jacobi diagnostics.

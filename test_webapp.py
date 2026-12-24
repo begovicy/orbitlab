@@ -48,3 +48,30 @@ class WebTests(unittest.TestCase):
         for suffix in ("unknown","..%2fREADME.md","earth-moon?unexpected=1"):
             with self.assertRaises(HTTPError) as exc:urlopen(self.base+"/api/catalog/"+suffix)
             self.assertEqual(exc.exception.code,404)
+
+    def test_experiment_origin_and_bounds(self):
+        url=self.base+"/api/experiment"
+        body=json.dumps({"system":"earth-moon","state":[0]*6,"duration":100,"rtol":1e-9,"samples":64}).encode()
+        for origin,code in (("https://untrusted.example",403),(self.base,400)):
+            with self.assertRaises(HTTPError) as exc:
+                urlopen(Request(url,data=body,headers={"Origin":origin,"Content-Type":"application/json"}))
+            self.assertEqual(exc.exception.code,code)
+
+    def test_experiment_compute(self):
+        from test_experiment import Experiments
+        body=json.dumps(Experiments().payload()).encode()
+        with urlopen(Request(self.base+"/api/experiment",data=body,headers={"Origin":self.base,"Content-Type":"application/json"})) as r:
+            data=json.load(r)
+        self.assertEqual(data["mode"],"custom")
+        self.assertEqual(len(data["result"]["trajectory"]),65)
+        self.assertIn("state_transition_matrix",data["result"])
+
+    def test_experiment_busy(self):
+        from webapp import EXPERIMENT_SLOT
+        EXPERIMENT_SLOT.acquire()
+        try:
+            with self.assertRaises(HTTPError) as exc:
+                urlopen(Request(self.base+"/api/experiment",data=b"{}",headers={"Origin":self.base,"Content-Type":"application/json"}))
+            self.assertEqual(exc.exception.code,429)
+        finally:
+            EXPERIMENT_SLOT.release()
