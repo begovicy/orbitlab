@@ -2,7 +2,7 @@
 
 **A reproducible numerical laboratory for idealized orbital dynamics.**
 
-A dependency-free Python research prototype comparing fourth-order Runge–Kutta and velocity Verlet on the normalized planar two-body problem. Track conservation of energy and angular momentum, measure convergence and export trajectory data for independent analysis.
+A dependency-free Python research prototype comparing fourth-order Runge–Kutta and velocity Verlet on the normalized planar two-body problem. Track conservation of energy and angular momentum, compare against a Kepler-equation reference along the entire trajectory, measure observed convergence order and export data for independent analysis.
 
 ## Run
 
@@ -19,6 +19,19 @@ python orbitlab.py simulate --method verlet --eccentricity 0.3 --steps 2048 --cs
 The relative position satisfies r'' = -r / |r|^3, with gravitational parameter and semimajor axis normalized to 1. The initial state is at periapsis and the analytical period is 2π. Both algorithms use fixed steps; the benchmark compares return-to-start position error for integer periods and maximum relative invariant drift.
 
 The benchmark is deterministic and produces JSON. The CSV output contains normalized time, position, velocity and diagnostics. The included benchmark results are numerical experiments, not real satellite observations.
+
+## Validation results
+
+For eccentricity 0.3 over one normalized period, the maximum position errors measured against the analytical reference were:
+
+| Steps | Velocity Verlet | RK4 |
+| ---: | ---: | ---: |
+| 128 | 1.99949e-2 | 8.95916e-6 |
+| 256 | 4.98723e-3 | 4.71483e-7 |
+| 512 | 1.24606e-3 | 2.68678e-8 |
+| 1024 | 3.11467e-4 | 1.60159e-9 |
+
+The last refinement gives observed orders 2.0002 and 4.0683, respectively. These are measured local numerical results, not external verification. See [validation methodology](docs/validation.md) and the [benchmark data](benchmarks/).
 
 ## Limitations
 

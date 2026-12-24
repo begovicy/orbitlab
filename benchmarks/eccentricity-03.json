@@ -6,7 +6,11 @@
     "eccentricity": 0.3,
     "position_closure_error": 0.019865114619015817,
     "max_relative_energy_error": 0.0013131822465186633,
-    "max_relative_momentum_error": 6.982979772564579e-16
+    "max_relative_momentum_error": 6.982979772564579e-16,
+    "max_position_error": 0.019994862901240466,
+    "rms_position_error": 0.011341267609089442,
+    "max_velocity_error": 0.031301816965762744,
+    "observed_position_order": null
   },
   {
     "method": "verlet",
@@ -15,7 +19,11 @@
     "eccentricity": 0.3,
     "position_closure_error": 0.004952375258043864,
     "max_relative_energy_error": 0.0003276934090752361,
-    "max_relative_momentum_error": 1.2802129583035061e-15
+    "max_relative_momentum_error": 1.2802129583035061e-15,
+    "max_position_error": 0.004987229367639784,
+    "rms_position_error": 0.0028301614409094924,
+    "max_velocity_error": 0.007816380564726168,
+    "observed_position_order": 2.0033189284345183
   },
   {
     "method": "verlet",
@@ -24,7 +32,11 @@
     "eccentricity": 0.3,
     "position_closure_error": 0.0012372216216388295,
     "max_relative_energy_error": 8.188574127909746e-05,
-    "max_relative_momentum_error": 1.978510935559964e-15
+    "max_relative_momentum_error": 1.978510935559964e-15,
+    "max_position_error": 0.001246057111291808,
+    "rms_position_error": 0.0007070358705376982,
+    "max_velocity_error": 0.0019535068478391286,
+    "observed_position_order": 2.0008683617142498
   },
   {
     "method": "verlet",
@@ -33,7 +45,11 @@
     "eccentricity": 0.3,
     "position_closure_error": 0.0003092508442045501,
     "max_relative_energy_error": 2.0469084988428154e-05,
-    "max_relative_momentum_error": 1.3965959545129159e-15
+    "max_relative_momentum_error": 1.3965959545129159e-15,
+    "max_position_error": 0.00031146730877457845,
+    "rms_position_error": 0.00017670455141277,
+    "max_velocity_error": 0.0004883396162420013,
+    "observed_position_order": 2.000217540982751
   },
   {
     "method": "rk4",
@@ -42,7 +58,11 @@
     "eccentricity": 0.3,
     "position_closure_error": 8.736195061317317e-06,
     "max_relative_energy_error": 6.767322435763393e-07,
-    "max_relative_momentum_error": 1.243103833785479e-07
+    "max_relative_momentum_error": 1.243103833785479e-07,
+    "max_position_error": 8.959157452821416e-06,
+    "rms_position_error": 5.756847245268614e-06,
+    "max_velocity_error": 1.489809767259821e-05,
+    "observed_position_order": null
   },
   {
     "method": "rk4",
@@ -51,7 +71,11 @@
     "eccentricity": 0.3,
     "position_closure_error": 4.5203209317257367e-07,
     "max_relative_energy_error": 3.49774604835318e-08,
-    "max_relative_momentum_error": 3.884597314493794e-09
+    "max_relative_momentum_error": 3.884597314493794e-09,
+    "max_position_error": 4.714827041995839e-07,
+    "rms_position_error": 3.1662221990879053e-07,
+    "max_velocity_error": 7.911802543417832e-07,
+    "observed_position_order": 4.2480863097333765
   },
   {
     "method": "rk4",
@@ -60,7 +84,11 @@
     "eccentricity": 0.3,
     "position_closure_error": 2.536970043851473e-08,
     "max_relative_energy_error": 1.9616628321728066e-09,
-    "max_relative_momentum_error": 1.2139316781322854e-10
+    "max_relative_momentum_error": 1.2139316781322854e-10,
+    "max_position_error": 2.686780979026204e-08,
+    "rms_position_error": 1.8476113517204898e-08,
+    "max_velocity_error": 4.514460231408586e-08,
+    "observed_position_order": 4.133254222600732
   },
   {
     "method": "rk4",
@@ -69,6 +97,10 @@
     "eccentricity": 0.3,
     "position_closure_error": 1.496425116707692e-09,
     "max_relative_energy_error": 1.1566081425939961e-10,
-    "max_relative_momentum_error": 3.793736527438126e-12
+    "max_relative_momentum_error": 3.793736527438126e-12,
+    "max_position_error": 1.60159135451108e-09,
+    "rms_position_error": 1.1143674057528004e-09,
+    "max_velocity_error": 2.6881727046587026e-09,
+    "observed_position_order": 4.068300723887011
   }
 ]
