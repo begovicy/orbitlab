@@ -39,3 +39,21 @@ def run_experiment(payload):
     return {"schema":1,"version":cr3bp.VERSION,"mode":"custom","parameters":params,
             "parameters_sha256":hashlib.sha256(canonical).hexdigest(),
             "catalog_source_sha256":hashlib.sha256(raw).hexdigest(),"result":result}
+
+
+def compare_tolerances(payload):
+    """Compare two independently propagated trajectories at shared sample times."""
+    import math
+    if not isinstance(payload,dict) or type(payload.get("rtol")) not in (int,float) or not 1e-10<=payload["rtol"]<=1e-5:
+        raise ValueError("comparison requires tolerance in [1e-10, 1e-5]")
+    coarse=run_experiment(payload)
+    fine=run_experiment({**payload,"rtol":max(1e-11,payload["rtol"]/10)})
+    rows=[]
+    for a,b in zip(coarse["result"]["trajectory"],fine["result"]["trajectory"]):
+        if a["t"]!=b["t"]:raise ValueError("sample time mismatch")
+        rows.append({"t":a["t"],"position_difference_lu":math.dist(a["state"][:3],b["state"][:3]),
+                     "velocity_difference":math.dist(a["state"][3:],b["state"][3:])})
+    return {"coarse":coarse,"fine":fine,"samples":rows,
+            "max_position_difference_lu":max(r["position_difference_lu"] for r in rows),
+            "max_velocity_difference":max(r["velocity_difference"] for r in rows),
+            "interpretation":"self-comparison, not an absolute error bound"}

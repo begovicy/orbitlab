@@ -105,3 +105,13 @@ Normalized orbital trajectory, RK4, eccentricity 0.3. This animation is generate
 ## Example output
 
 [Captured CLI output](assets/cli-output.txt) from the documented example. [Reproduction script](https://github.com/begovicy/begovicy/blob/main/tools/capture_cli.py).
+
+### Additional diagnostics
+
+The compare_tolerances API compares independent CR3BP propagations at rtol and rtol/10 on identical sample times. Position and velocity differences quantify numerical self-agreement, not absolute accuracy or flight validation.
+
+![Computed diagnostic walkthrough](docs/diagnostics.gif)
+
+[MP4](docs/diagnostics.mp4) | [Result still](docs/diagnostics.png)
+
+Reproduce with Python, Pillow and FFmpeg and the project runtime: python tools/render_diagnostics.py. All numbers are generated from the implementation and bundled or temporary synthetic example data.
