@@ -1,0 +1,74 @@
+[
+  {
+    "method": "verlet",
+    "steps": 128,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 0.019865114619015817,
+    "max_relative_energy_error": 0.0013131822465186633,
+    "max_relative_momentum_error": 6.982979772564579e-16
+  },
+  {
+    "method": "verlet",
+    "steps": 256,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 0.004952375258043864,
+    "max_relative_energy_error": 0.0003276934090752361,
+    "max_relative_momentum_error": 1.2802129583035061e-15
+  },
+  {
+    "method": "verlet",
+    "steps": 512,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 0.0012372216216388295,
+    "max_relative_energy_error": 8.188574127909746e-05,
+    "max_relative_momentum_error": 1.978510935559964e-15
+  },
+  {
+    "method": "verlet",
+    "steps": 1024,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 0.0003092508442045501,
+    "max_relative_energy_error": 2.0469084988428154e-05,
+    "max_relative_momentum_error": 1.3965959545129159e-15
+  },
+  {
+    "method": "rk4",
+    "steps": 128,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 8.736195061317317e-06,
+    "max_relative_energy_error": 6.767322435763393e-07,
+    "max_relative_momentum_error": 1.243103833785479e-07
+  },
+  {
+    "method": "rk4",
+    "steps": 256,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 4.5203209317257367e-07,
+    "max_relative_energy_error": 3.49774604835318e-08,
+    "max_relative_momentum_error": 3.884597314493794e-09
+  },
+  {
+    "method": "rk4",
+    "steps": 512,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 2.536970043851473e-08,
+    "max_relative_energy_error": 1.9616628321728066e-09,
+    "max_relative_momentum_error": 1.2139316781322854e-10
+  },
+  {
+    "method": "rk4",
+    "steps": 1024,
+    "periods": 1.0,
+    "eccentricity": 0.3,
+    "position_closure_error": 1.496425116707692e-09,
+    "max_relative_energy_error": 1.1566081425939961e-10,
+    "max_relative_momentum_error": 3.793736527438126e-12
+  }
+]
