@@ -32,3 +32,19 @@ class WebTests(unittest.TestCase):
     def test_host(self):
         with self.assertRaises(HTTPError) as exc:urlopen(Request(self.base,headers={"Host":"untrusted.example"}))
         self.assertEqual(exc.exception.code,403)
+
+    def test_spatial_page(self):
+        with urlopen(self.base+"/spatial") as r:
+            self.assertIn(b"Spatial orbit explorer",r.read())
+            self.assertIn("frame-ancestors",r.headers["Content-Security-Policy"])
+
+    def test_catalog_reports(self):
+        from pathlib import Path
+        for key in ("earth-moon","saturn-titan"):
+            with urlopen(self.base+"/api/catalog/"+key) as r:
+                self.assertEqual(r.read(),(Path(__file__).parent/"benchmarks"/("cr3bp-"+key+".json")).read_bytes())
+
+    def test_catalog_allowlist(self):
+        for suffix in ("unknown","..%2fREADME.md","earth-moon?unexpected=1"):
+            with self.assertRaises(HTTPError) as exc:urlopen(self.base+"/api/catalog/"+suffix)
+            self.assertEqual(exc.exception.code,404)

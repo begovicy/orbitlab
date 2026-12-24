@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 import sys
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 MIN_RADIUS = 1e-6
 MAX_ATTEMPTS = 200_000
 FIELDS = ("x", "y", "z", "vx", "vy", "vz", "jacobi", "period", "stability")

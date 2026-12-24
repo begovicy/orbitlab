@@ -23,7 +23,15 @@ python cr3bp.py examples/jpl-saturn-titan.json --output butterfly.json
 python -m unittest -v
 ```
 
-The three-body solver is currently a Python API and CLI; the browser workbench below remains two-body only. Neither module is certified for operational flight.
+### Spatial orbit explorer
+
+![Running Earth?Moon catalog viewer](assets/spatial-earth-moon.png)
+
+Start `python webapp.py` and open http://127.0.0.1:8765/spatial. Switch between the Earth?Moon halo and Saturn?Titan butterfly catalog reports. Rotate the orthographic 3D projection by dragging, using arrow keys or camera sliders. Select XY, XZ or YZ views, adjust zoom, replay or scrub the 257 sampled states, inspect state components and Jacobi drift, and download the complete numerical report.
+
+[Saturn?Titan screenshot](assets/spatial-saturn-titan.png). The viewer replays the checked-in solver outputs; it does not recalculate trajectories when the camera or time controls change. Run the CLI or reproduction script to generate new computations. Primary markers are symbolic, not physical sizes. Neither module is certified for operational flight.
+
+The optional browser test `python tools/test_spatial_browser.py` requires Playwright and Chromium and captures both running views.
 
 ## Interactive browser workbench
 

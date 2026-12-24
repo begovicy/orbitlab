@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbitlab / Spatial dynamics</title>
+<style>
+:root{color-scheme:dark;--bg:#10161c;--panel:#151e27;--line:#30414e;--ink:#e6edf3;--muted:#a5bac9;--trace:#86d8ca;--warm:#e7bb80}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:16px 26px}header b{font-size:18px;letter-spacing:.13em}a{color:var(--trace)}header a{font-size:13px}main{max-width:1600px;margin:auto;padding:23px 26px}h1{font-size:26px;font-weight:600;letter-spacing:-.6px;margin:0}h2{font-size:15px;margin:0}.sub{color:var(--muted);font-size:12px;margin:4px 0}.heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--trace);margin:0 0 5px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;overflow:hidden}.bar{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}.bar small{color:var(--muted)}canvas{width:100%;display:block;background:#101820}#scene{height:clamp(300px,49vw,535px);touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#drift{height:150px}button,select,input{font:inherit;color:inherit}button,select{background:#202d38;border:1px solid #415463;border-radius:5px;padding:8px 12px;cursor:pointer}button:hover{background:#304354}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--trace);outline-offset:2px}button.primary{background:var(--trace);color:#102521;border-color:var(--trace);font-weight:650}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}.controls input[type=range]{flex:1;min-width:100px}input[type=range]{accent-color:var(--trace)}.mono{font:12px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.section{padding:15px 16px;border-bottom:1px solid var(--line)}.section:last-child{border-bottom:0}.section h2{margin-bottom:10px}.section label{display:block;font-size:12px;color:var(--muted);margin-top:10px}.section select,.section input[type=range]{display:block;width:100%;margin-top:5px}.section button{margin-top:8px}.section table{width:100%;border-collapse:collapse;font-size:12px}.section td{padding:5px 0;border-bottom:1px solid #263542}.section td:last-child{text-align:right;font:12px ui-monospace,Consolas,monospace}.section td:first-child{color:var(--muted)}.metric{font:22px ui-monospace,Consolas,monospace;color:var(--trace);margin:4px 0 13px}.note{font-size:12px;color:var(--muted)}.status{margin:13px 0;color:var(--muted);font-size:12px}.error{color:#ffc1ab}.legend{display:flex;gap:15px;font-size:11px;color:var(--muted);padding:7px 16px}.key{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--trace);margin-right:5px}.key.warm{background:var(--warm)}.key.white{background:white}footer{padding:15px 0;font-size:12px;color:var(--muted)}@media(max-width:900px){.workspace{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}main{padding:15px}header{padding:12px 15px}}
+</style></head><body>
+<header><b>ORBITLAB</b><a href="/">Two-body laboratory</a></header>
+<main><div class="heading"><div><p class="eyebrow">COMPUTATIONAL DYNAMICS / CATALOG REPLAY</p><h1>Spatial orbit explorer</h1><p class="sub">Inspect computed periodic trajectories in the rotating barycentric frame.</p></div><a id="download" href="/api/catalog/earth-moon">Download numerical report (JSON)</a></div>
+<div class="workspace"><div class="panel"><div class="bar"><h2 id="scene-title">Trajectory</h2><small>Orthographic 3D · normalized length units</small></div>
+<canvas id="scene" tabindex="0" aria-label="Rotatable spatial orbit projection. Arrow keys rotate the view. Use camera sliders for keyboard control."></canvas>
+<div class="legend"><span><i class="key"></i>Trajectory</span><span><i class="key warm"></i>Primary bodies</span><span><i class="key white"></i>Selected state</span></div>
+<div class="controls"><button class="primary" id="play" disabled>Play</button><button id="restart" disabled>Reset time</button><input id="cursor" aria-label="Trajectory sample" type="range" min="0" max="1" value="0" disabled><span id="time" class="mono">—</span></div>
+<div class="bar"><h2>Jacobi constant drift</h2><small>Absolute change · sampled output</small></div><canvas id="drift" aria-label="Absolute Jacobi drift over the sampled trajectory"></canvas></div>
+<aside class="panel"><div class="section"><h2>Catalog case</h2><label for="case">System / orbit family</label><select id="case"><option value="earth-moon">Earth–Moon / halo</option><option value="saturn-titan">Saturn–Titan / butterfly</option></select><p class="sub">Precomputed with the adaptive spatial solver. No live ephemeris or flight data.</p><label for="view">Camera projection</label><select id="view"><option value="iso">Oblique</option><option value="xy">XY plane</option><option value="xz">XZ plane</option><option value="yz">YZ plane</option><option value="custom">Custom</option></select><label for="az">Azimuth (degrees)</label><input id="az" type="range" min="-180" max="180" value="35"><label for="el">Elevation (degrees)</label><input id="el" type="range" min="-90" max="90" value="28"><label for="zoom">Zoom</label><input id="zoom" type="range" min="70" max="250" value="100"><button id="reset-camera">Reset camera</button></div>
+<div class="section"><h2>Numerical verification</h2><p class="sub">Position closure, normalized units</p><div class="metric" id="closure">—</div><table><tbody id="summary"></tbody></table></div>
+<div class="section"><h2>Selected state</h2><table><tbody id="state"></tbody></table></div></aside></div>
+<p id="status" class="status" role="status">Loading catalog report…</p><footer>Source: <a href="https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html">JPL periodic-orbit API documentation</a>. Computed trajectories in an idealized circular restricted three-body model. Not flight guidance, measured spacecraft data or independent certification. Primary markers are symbolic, not physical sizes.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let report=null, index=0, running=false, startTime=0,startIndex=0, raf=0, loadId=0, drag=null;
+const number=x=>Number.isFinite(x)?x.toExponential(4):'—';
+function rows(id,values){const body=$(id);body.replaceChildren();for(const [k,v] of values){const tr=document.createElement('tr');for(const s of [k,v]){const td=document.createElement('td');td.textContent=s;tr.append(td)}body.append(tr)}}
+function surface(id){const c=$(id),r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);return [g,r.width,r.height]}
+function line(g,points,color,width=1){if(!points.length)return;g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))g.lineTo(p[0],p[1]);g.stroke()}
+function dot(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()}
+function scene(){
+ const [g,w,h]=surface('scene');if(!report)return;
+ const pts=report.trajectory.map(p=>p.state), mu=report.mass_ratio;
+ const a=Number($('az').value)*Math.PI/180, e=Number($('el').value)*Math.PI/180;
+ const rot=s=>[Math.cos(a)*s[0]-Math.sin(a)*s[1],Math.sin(e)*(Math.sin(a)*s[0]+Math.cos(a)*s[1])-Math.cos(e)*s[2]];
+ const raw=pts.map(rot);const xs=raw.map(p=>p[0]),ys=raw.map(p=>p[1]);
+ const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+ const scale=Math.min((w-70)/Math.max(1e-8,Math.max(...xs)-Math.min(...xs)),(h-75)/Math.max(1e-8,Math.max(...ys)-Math.min(...ys)))*Number($('zoom').value)/100;
+ const project=s=>{const p=rot(s);return [w/2+(p[0]-cx)*scale,h/2+(p[1]-cy)*scale]};
+ g.strokeStyle='#263743';g.lineWidth=1;
+ for(let x=0;x<w;x+=40)line(g,[[x,0],[x,h]],'#22323d');
+ for(let y=0;y<h;y+=40)line(g,[[0,y],[w,y]],'#22323d');
+ const orbit=pts.map(project);line(g,orbit,'#477f81',1.6);line(g,orbit.slice(0,index+1),'#86d8ca',2.2);
+ for(const [label,pos] of [['Primary',[-mu,0,0]],['Secondary',[1-mu,0,0]]]){const [x,y]=project(pos);if(x>10&&x<w-10&&y>15&&y<h-10){dot(g,x,y,5,'#e7bb80');g.fillStyle='#e7bb80';g.font='11px system-ui';g.fillText(label,Math.min(w-76,x+9),Math.max(13,y-8))}}
+ const [x,y]=orbit[index];dot(g,x,y,5,'#f3f7fa');g.strokeStyle='#86d8ca';g.lineWidth=1.4;g.beginPath();g.arc(x,y,10,0,2*Math.PI);g.stroke();
+ const origin=[44,h-40];for(const [label,pos,color] of [['X',[1,0,0],'#dc9786'],['Y',[0,1,0],'#86d8ca'],['Z',[0,0,1],'#a8b8f3']]){const v=rot(pos),p=[origin[0]+24*v[0],origin[1]+24*v[1]];line(g,[origin,p],color,1.8);g.fillStyle=color;g.font='11px monospace';g.fillText(label,p[0]+3,p[1]-3)}
+ g.font='11px monospace';g.fillStyle='#a5bac9';g.fillText((100/scale).toPrecision(3)+' LU / 100 CSS px',12,19);
+}
+function drift(){
+ const [g,w,h]=surface('drift');if(!report)return;
+ const data=report.trajectory.map(p=>Math.abs(p.jacobi-report.initial_jacobi)),max=Math.max(1e-16,...data),l=86,r=w-16,top=15,b=h-25;
+ for(let i=0;i<=3;i++){const y=top+(b-top)*i/3;line(g,[[l,y],[r,y]],'#30414e');g.fillStyle='#a5bac9';g.font='11px monospace';g.fillText((max*(1-i/3)).toExponential(1),8,y+4)}
+ const p=data.map((v,i)=>[l+(r-l)*i/(data.length-1),b-(b-top)*v/max]);line(g,p,'#86d8ca',1.6);line(g,[[p[index][0],top],[p[index][0],b]],'#e7bb80',1);dot(g,...p[index],3,'#e7bb80');g.fillStyle='#a5bac9';g.fillText('0',l,h-8);g.textAlign='right';g.fillText(report.duration.toFixed(3)+' TU',r,h-8);g.textAlign='left';
+}
+function render(){if(!report)return;const sample=report.trajectory[index];$('cursor').value=index;$('time').textContent=sample.t.toFixed(4)+' TU / '+(report.period_days*sample.t/report.duration).toFixed(3)+' d';rows('state',[...['x','y','z','vx','vy','vz'].map((k,i)=>[k,number(sample.state[i])]),['Jacobi',number(sample.jacobi)]]);scene();drift()}
+function stop(){running=false;cancelAnimationFrame(raf);$('play').textContent='Play'}
+function tick(now){if(!running||!report)return;if(!startTime)startTime=now;index=Math.min(report.trajectory.length-1,startIndex+Math.floor((now-startTime)/10000*(report.trajectory.length-1)));render();if(index>=report.trajectory.length-1)stop();else raf=requestAnimationFrame(tick)}
+function camera(view){const pairs={iso:[35,28],xy:[0,90],xz:[0,0],yz:[90,0]};if(pairs[view]){[$('az').value,$('el').value]=pairs[view];scene()}}
+async function load(){
+ const id=++loadId;stop();report=null;for(const k of ['play','restart','cursor'])$(k).disabled=true;$('status').textContent='Loading catalog report…';$('status').classList.remove('error');$('closure').textContent='—';rows('summary',[]);rows('state',[]);scene();drift();
+ try{const key=$('case').value,res=await fetch('/api/catalog/'+key);if(!res.ok)throw Error('Catalog report unavailable.');const data=await res.json();if(id!==loadId)return;
+ const r=data.result;if(!Array.isArray(r.trajectory)||r.trajectory.length<2||r.trajectory.length>8193)throw Error('Invalid report trajectory.');
+ report=r;index=0;$('download').href='/api/catalog/'+key;$('scene-title').textContent=r.system+' / '+r.family;$('closure').textContent=number(r.position_return_error);
+ rows('summary',[['Period (days)',r.period_days.toFixed(5)],['Jacobi drift',number(r.max_jacobi_drift)],['STM symplectic defect',number(r.symplectic_defect)],['Accepted steps',String(r.accepted_steps)],['Rejected steps',String(r.rejected_steps)],['Catalog stability index',number(r.catalog_stability_index)]]);
+ $('cursor').max=r.trajectory.length-1;for(const k of ['play','restart','cursor'])$(k).disabled=false;render();$('status').textContent='Loaded '+r.trajectory.length+' computed states. Drag to rotate; use sliders for precise control.';
+ }catch(e){if(id!==loadId)return;$('status').textContent=e.message;$('status').classList.add('error')}
+}
+$('case').onchange=load;$('view').onchange=()=>camera($('view').value);for(const k of ['az','el','zoom'])$(k).oninput=()=>{if(k!=='zoom')$('view').value='custom';scene()};
+$('reset-camera').onclick=()=>{$('view').value='iso';$('zoom').value=100;camera('iso')};
+$('cursor').oninput=()=>{stop();index=Number($('cursor').value);render()};$('restart').onclick=()=>{stop();index=0;render()};
+$('play').onclick=()=>{if(running){stop();return}if(index===report.trajectory.length-1)index=0;running=true;startTime=0;startIndex=index;$('play').textContent='Pause';raf=requestAnimationFrame(tick)};
+function rotate(dx,dy){const a=Number($('az').value)+dx;$('az').value=((a+180)%360+360)%360-180;$('el').value=Math.max(-90,Math.min(90,Number($('el').value)+dy));$('view').value='custom';scene()}
+const canvas=$('scene');canvas.onpointerdown=e=>{if(!report)return;drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;rotate((e.clientX-drag[0])*.5,(e.clientY-drag[1])*.5);drag=[e.clientX,e.clientY]};canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};canvas.onkeydown=e=>{const keys={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]};if(keys[e.key]){e.preventDefault();rotate(...keys[e.key])}};
+new ResizeObserver(()=>{scene();drift()}).observe($('scene'));new ResizeObserver(drift).observe($('drift'));load();
+</script></body></html>

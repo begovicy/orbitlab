@@ -8,6 +8,10 @@ import math
 from orbitlab import simulate, kepler_reference
 
 HTML = Path(__file__).with_name("webapp.html")
+SPATIAL = HTML.with_name("spatial.html")
+CATALOGS = {name: HTML.parent / "benchmarks" / ("cr3bp-"+name+".json")
+            for name in ("earth-moon","saturn-titan")}
+
 
 class Handler(BaseHTTPRequestHandler):
     def send(self, data, kind, status=200):
@@ -28,6 +32,14 @@ class Handler(BaseHTTPRequestHandler):
         url=urlsplit(self.path)
         if url.path=="/":
             self.send(HTML.read_bytes(),"text/html; charset=utf-8")
+        elif url.path=="/spatial":
+            self.send(SPATIAL.read_bytes(),"text/html; charset=utf-8")
+        elif url.path.startswith("/api/catalog/"):
+            key=url.path[len("/api/catalog/"):]
+            if key not in CATALOGS or url.query:
+                self.send(b"Unknown catalog case","text/plain",404)
+            else:
+                self.send(CATALOGS[key].read_bytes(),"application/json")
         elif url.path=="/api/simulate":
             try:
                 q=parse_qs(url.query,strict_parsing=True,max_num_fields=4)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- Interactive spatial catalog replay with rotatable orthographic views, camera controls, time scrubbing and sampled Jacobi diagnostics.
+- Allowlisted local report download routes, three HTTP regression tests and browser integration coverage.
+- Existing two-body workbench remains available.
+
+
 ## 0.4.0
 
 - Spatial CR3BP propagation with adaptive embedded error control and analytic variational equations.
