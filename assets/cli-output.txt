@@ -1,0 +1,19 @@
+$ python orbitlab.py simulate --method rk4 --eccentricity 0.3 --steps 1024
+{
+  "t": 6.283185307179586,
+  "x": 0.6999999999997252,
+  "y": 1.496425091479514e-09,
+  "vx": -2.6881687084645556e-09,
+  "vy": 1.3627702877338588,
+  "energy": -0.5000000000068774,
+  "angular_momentum": 0.9539392014133267,
+  "max_relative_energy_error": 1.1566081425939961e-10,
+  "max_relative_momentum_error": 3.793736527438126e-12,
+  "position_error": 1.496425116707692e-09,
+  "velocity_error": 2.6881727046587026e-09,
+  "max_position_error": 1.60159135451108e-09,
+  "max_velocity_error": 2.6881727046587026e-09,
+  "rms_position_error": 1.1143674057528004e-09
+}
+
+Exit code: 0
