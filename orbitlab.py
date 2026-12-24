@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 import sys
 
-VERSION = "0.3.1"
+VERSION = "0.4.0"
 
 @dataclass(frozen=True)
 class State:

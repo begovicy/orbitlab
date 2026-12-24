@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Spatial CR3BP propagation with adaptive embedded error control and analytic variational equations.
+- Offline JPL catalog import and two documented orbit reproduction cases.
+- Eight new regression tests, state transition and symplectic diagnostics, reproducible projection graphics.
+- Original two-body CLI and browser interface retained.
+
+
 ## 0.2.0
 - Added a Kepler-equation reference solution for normalized elliptic trajectories.
 - Added full-trajectory position and velocity errors and RMS position error.

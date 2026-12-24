@@ -2,6 +2,29 @@
 
 A dependency-free Python research prototype comparing fourth-order Runge–Kutta and velocity Verlet on the normalized planar two-body problem. Track conservation of energy and angular momentum, compare against a Kepler-equation reference along the entire trajectory, measure observed convergence order and export data for independent analysis.
 
+## Spatial three-body dynamics (0.4)
+
+Propagate catalog periodic orbits in the circular restricted three-body problem. The new spatial solver integrates the six-dimensional state and the 36-component state transition matrix using adaptive Dormand-Prince 5(4), with analytical derivatives, conservation and symplectic diagnostics.
+
+![Computed spatial periodic orbit projections](docs/cr3bp-catalog.svg)
+
+The included cases use initial conditions and periods from the published examples in [NASA/JPL's Three-Body Periodic Orbits API documentation](https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html). They are computed catalog records, not measured spacecraft trajectories.
+
+| Catalog case | Position closure (normalized) | Max Jacobi drift |
+| --- | ---: | ---: |
+| Earth?Moon halo | 4.26e-10 | 3.66e-11 |
+| Saturn?Titan butterfly | 2.39e-12 | 1.62e-13 |
+
+These are local results at rtol=1e-10, atol=1e-12, over one supplied period. See [method, reproduction and limitations](docs/cr3bp.md) and the raw [benchmark reports](benchmarks/).
+
+```sh
+python cr3bp.py examples/jpl-earth-moon.json --output orbit.json
+python cr3bp.py examples/jpl-saturn-titan.json --output butterfly.json
+python -m unittest -v
+```
+
+The three-body solver is currently a Python API and CLI; the browser workbench below remains two-body only. Neither module is certified for operational flight.
+
 ## Interactive browser workbench
 
 ![Actual ORBITLAB workbench after a completed RK4 run](assets/workbench.png)
@@ -47,7 +70,7 @@ The last refinement gives observed orders 2.0002 and 4.0683, respectively. These
 
 ## Limitations
 
-Idealized 2D point-mass dynamics only. No real spacecraft, atmosphere, perturbations, maneuver planning, collision prediction or operational guidance. High eccentricity requires finer step sizes; conservation diagnostics alone do not establish trajectory accuracy. No safety-critical certification. Not affiliated with any space agency.
+The original browser and two-body module use idealized 2D point-mass dynamics; the spatial CR3BP module adds two circularly orbiting point-mass primaries. No real spacecraft, atmosphere, perturbations, maneuver planning, collision prediction or operational guidance. High eccentricity requires finer step sizes; conservation diagnostics alone do not establish trajectory accuracy. No safety-critical certification. Not affiliated with any space agency.
 
 ## Reproduce the results
 
