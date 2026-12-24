@@ -69,6 +69,9 @@ def main():
                 page.click("#reset-experiment")
                 assert float(page.locator("#init-duration").input_value())>3
                 page.set_viewport_size({"width":390,"height":844})
+                for selector in ['#cursor', '#az', '#el', '#zoom', '#download', 'header a']:
+                    target=page.locator(selector).first
+                    assert target.evaluate('(el)=>el.getBoundingClientRect().height>=24'),selector
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors,errors
                 browser.close()
