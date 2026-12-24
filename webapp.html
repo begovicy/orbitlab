@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitlab | Numerical workbench</title>
+<style>
+:root{color-scheme:dark;--bg:#08111e;--surface:#101d2d;--border:#25374b;--text:#eef4fc;--muted:#a0b1c7;--accent:#64e0dc}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,sans-serif}
+header{border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:22px 32px}.brand{font-size:23px;font-weight:700;letter-spacing:4px}.sub{font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:4px}.tag{font-size:12px;color:var(--accent)}
+main{max-width:1440px;margin:auto;padding:28px 32px}h1{font-size:29px;margin:0 0 7px;font-weight:650}p{color:var(--muted);line-height:1.5;margin:0 0 22px}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}.panel h2{font-size:15px;margin:0 0 18px}label{display:block;color:var(--muted);font-size:12px;margin:16px 0 6px}select,input{width:100%;padding:10px;color:var(--text);background:#0b1523;border:1px solid #3a5067;border-radius:6px;font:inherit}button{width:100%;padding:12px;margin-top:20px;border:0;border-radius:6px;background:var(--accent);color:#082226;font-weight:700;cursor:pointer}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.metric{padding:14px;background:#0b1624;border:1px solid var(--border);border-radius:8px}.metric span{color:var(--muted);font-size:11px;display:block}.metric strong{font:600 23px ui-monospace,Consolas,monospace;display:block;margin-top:9px;color:var(--accent)}.plots{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.plot{border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0}.plot h3{font-size:13px;margin:0 0 8px}.plot svg{display:block;width:100%;height:auto}.legend{display:flex;gap:18px;color:var(--muted);font-size:11px}.legend b{color:var(--accent)}.note{font-size:12px;line-height:1.5;color:var(--muted);margin-top:16px}#status{min-height:38px;margin:14px 0 0;color:var(--accent);font-size:12px;overflow-wrap:anywhere}#download{display:inline-block;color:var(--accent);margin-top:12px}footer{margin-top:18px;color:var(--muted);font-size:12px}svg text{font-family:system-ui,sans-serif;fill:var(--muted);font-size:10px}@media(max-width:850px){.layout,.plots{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}main{padding:16px}header{padding:16px}}
+</style></head><body>
+<header><div><div class="brand">ORBITLAB</div><div class="sub">NUMERICAL DYNAMICS WORKBENCH</div></div><div class="tag">LOCAL RESEARCH PROTOTYPE</div></header>
+<main><h1>Orbital trajectory laboratory</h1><p>Compare a numerical orbit with the analytical Kepler reference in normalized units.</p>
+<div class="layout"><section class="panel"><h2>Experiment parameters</h2><form id="params">
+<label for="method">Integrator</label><select id="method"><option value="rk4">Runge–Kutta 4</option><option value="verlet">Velocity Verlet</option></select>
+<label for="e">Eccentricity (0–0.85)</label><input id="e" type="number" min="0" max=".85" step=".05" value=".3" required>
+<label for="steps">Integration steps</label><input id="steps" type="number" min="128" max="8192" step="128" value="1024" required>
+<label for="periods">Orbital periods</label><input id="periods" type="number" min=".25" max="5" step=".25" value="1" required>
+<button id="run" type="submit">Run simulation</button></form><div id="status" role="status" aria-live="polite">Ready</div><a id="download" href="#" hidden download="orbitlab-result.json">Download result JSON</a><div class="note">Fixed-step integration. Higher eccentricity requires finer resolution.</div></section>
+<section class="panel"><h2>Simulation results</h2><div class="metrics"><div class="metric"><span>MAX POSITION ERROR</span><strong id="pe">—</strong></div><div class="metric"><span>RELATIVE ENERGY DRIFT</span><strong id="ee">—</strong></div><div class="metric"><span>RELATIVE MOMENTUM DRIFT</span><strong id="me">—</strong></div></div>
+<div class="plots"><div class="plot"><h3>Orbital plane</h3><svg id="orbit" viewBox="0 0 380 340" role="img" aria-label="Numerical and analytical orbital trajectory"></svg><div class="legend"><b>Numerical</b><span>Dashed: analytical</span></div></div><div class="plot"><h3>Position error / time</h3><svg id="error" viewBox="0 0 340 340" role="img" aria-label="Position error over time"></svg><div class="legend"><b>Absolute error</b><span>Normalized units</span></div></div></div>
+<div class="note">Idealized planar two-body model. Central mass and semimajor axis normalized to one. Not for real spacecraft navigation or safety-critical decisions.</div></section></div>
+<footer>BEGOVIC / OPEN SOURCE &nbsp; · &nbsp; Local calculation, no external services.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+let last=null;
+function svg(id,body){el(id).innerHTML=body;}
+function line(x1,y1,x2,y2,stroke='#283c52'){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'"/>'}
+function path(points,color,dash=''){return '<polyline points="'+points.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.2" '+(dash?'stroke-dasharray="5 4"':'')+'/>'}
+function draw(data){
+ const a=data.points,s=data.summary;const extent=Math.max(1.05,...a.flatMap(p=>[Math.abs(p[1]),Math.abs(p[2]),Math.abs(p[3]),Math.abs(p[4])]))*1.12;
+ const ox=190,oy=164,scale=140/extent;let g='';
+ for(let i=-2;i<=2;i++){g+=line(ox+i*70,24,ox+i*70,304)+line(50,oy+i*70,330,oy+i*70)}
+ g+=line(50,oy,330,oy,'#526a82')+line(ox,24,ox,304,'#526a82');
+ g+=path(a.map(p=>[ox+p[1]*scale,oy-p[2]*scale]),'#64e0dc')+path(a.map(p=>[ox+p[3]*scale,oy-p[4]*scale]),'#f4c083','dash');
+ g+='<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="#ffc079"/><text x="190" y="329" text-anchor="middle">x / normalized</text><text x="13" y="18">y</text>';
+ svg('orbit',g);
+ const max=Math.max(1e-15,...a.map(p=>p[5])),end=a[a.length-1][0];let h='';
+ for(let i=0;i<=4;i++){const y=300-i*64;h+=line(58,y,324,y)+'<text x="53" y="'+(y+3)+'" text-anchor="end">'+(max*i/4).toExponential(1)+'</text>'}
+ for(let i=0;i<=4;i++){const x=58+i*66.5;h+=line(x,44,x,300)+'<text x="'+x+'" y="316" text-anchor="middle">'+(end*i/4).toFixed(1)+'</text>'}
+ h+=path(a.map(p=>[58+p[0]/end*266,300-p[5]/max*256]),'#64e0dc')+'<text x="191" y="334" text-anchor="middle">time / normalized</text>';
+ svg('error',h);
+ el('pe').textContent=s.max_position_error.toExponential(3);el('ee').textContent=s.max_relative_energy_error.toExponential(3);el('me').textContent=s.max_relative_momentum_error.toExponential(3);
+}
+async function run(){
+ el('run').disabled=true;el('status').textContent='Computing…';el('download').hidden=true;
+ try{
+ const q=new URLSearchParams(Object.fromEntries(['method','e','steps','periods'].map(k=>[k,el(k).value])));
+ const response=await fetch('/api/simulate?'+q);
+ const data=await response.json();if(!response.ok)throw Error(data.error);
+ last=data;draw(data);el('status').textContent='Completed · '+el('steps').value+' integration steps';el('download').hidden=false;
+ }catch(err){el('status').textContent=err.message;el('download').hidden=true;}
+ finally{el('run').disabled=false}
+}
+el('params').addEventListener('submit',event=>{event.preventDefault();run()});
+el('download').addEventListener('click',event=>{event.preventDefault();if(!last)return;const url=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='orbitlab-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+run();
+</script></body></html>

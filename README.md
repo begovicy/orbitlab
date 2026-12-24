@@ -8,6 +8,20 @@
 
 A dependency-free Python research prototype comparing fourth-order Runge–Kutta and velocity Verlet on the normalized planar two-body problem. Track conservation of energy and angular momentum, compare against a Kepler-equation reference along the entire trajectory, measure observed convergence order and export data for independent analysis.
 
+## Interactive browser workbench
+
+![Actual ORBITLAB workbench after a completed RK4 run](assets/workbench.png)
+
+This is a screenshot of the running application, not a design mock-up. Start the optional local interface from the repository root:
+
+```sh
+python webapp.py
+```
+
+Open http://127.0.0.1:8765 in your browser. Select an integrator, eccentricity, step count and number of periods; run the simulation and inspect the numerical trajectory, analytical reference, position error, energy and angular momentum drift. Export the sampled trajectory and full-run summary as JSON. [Velocity Verlet screenshot](assets/workbench-verlet.png).
+
+The application binds only to loopback and uses Python's standard library; no external web service, runtime package or account is required. Stop with Ctrl+C. It is not a production web server. Screenshots were captured from the real application with the optional Playwright script in tools/capture_workbench.py; Python and Playwright plus Chromium are required only to reproduce the screenshots.
+
 ## Run
 
 Python 3.10+.
