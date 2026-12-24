@@ -18,7 +18,7 @@ class WebTests(unittest.TestCase):
         cls.server.shutdown();cls.server.server_close();cls.thread.join()
     def test_page(self):
         with urlopen(self.base) as r:
-            self.assertIn(b"Orbital trajectory laboratory",r.read())
+            self.assertIn(b"Trajectory comparison",r.read())
             self.assertIn("frame-ancestors",r.headers["Content-Security-Policy"])
     def test_simulation(self):
         with urlopen(self.base+"/api/simulate?e=.3&steps=512&periods=1&method=rk4") as r:
