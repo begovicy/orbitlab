@@ -44,3 +44,7 @@ python orbitlab.py benchmark --eccentricity 0.3 > results.json
 ```
 
 Compare values within numerical tolerances across Python and hardware platforms. See the tests for the exact assertions. MIT licensed.
+
+## Source and security
+
+The source code, tests and MIT license are publicly available in this repository. No separate executable installer is required for the documented source-based workflow. Review [SECURITY.md](SECURITY.md) for the program's access and security limitations. Run the test suite locally before use; independent security review has not been established.
