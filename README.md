@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" width="100%" alt="orbitlab research project cover" />
+</p>
+
 # ORBITLAB
 
 **A reproducible numerical laboratory for idealized orbital dynamics.**
@@ -48,3 +52,9 @@ Compare values within numerical tolerances across Python and hardware platforms.
 ## Source and security
 
 The source code, tests and MIT license are publicly available in this repository. No separate executable installer is required for the documented source-based workflow. Review [SECURITY.md](SECURITY.md) for the program's access and security limitations. Run the test suite locally before use; independent security review has not been established.
+
+## Computational demonstration
+
+![Normalized orbital trajectory, RK4, eccentricity 0.3.](assets/demo.gif)
+
+Normalized orbital trajectory, RK4, eccentricity 0.3. This animation is generated from the implementation and its documented example, not a measured physical or clinical experiment. [MP4 video](assets/demo.mp4) | [Result still](assets/result.png) | [Open media generation source](https://github.com/begovicy/begovicy/blob/main/tools/render_media.py).
