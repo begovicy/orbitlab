@@ -115,3 +115,11 @@ The compare_tolerances API compares independent CR3BP propagations at rtol and r
 [MP4](docs/diagnostics.mp4) | [Result still](docs/diagnostics.png)
 
 Reproduce with Python, Pillow and FFmpeg and the project runtime: python tools/render_diagnostics.py. All numbers are generated from the implementation and bundled or temporary synthetic example data.
+
+## Periodic-orbit differential correction
+
+A new symmetric shooting solver uses the analytic STM to correct a perturbed Earth-Moon halo seed. A separate SciPy DOP853/HYBR implementation verifies full-period closure and the corrected variables. The example improves independent position closure from 3.36e-2 to 8.51e-11 normalized length units in three accepted Newton updates. These are numerical results, not measured flight accuracy.
+
+![Computed shooting experiment](docs/shooting.png)
+
+[Method, exact reproduction, limitations and raw data](docs/shooting.md) | [GIF](docs/shooting.gif) | [MP4](docs/shooting.mp4)
